@@ -1284,9 +1284,160 @@
       vertical-align: middle; opacity: 0.7;
     }
 
+    /* ── AURORA BLOB BACKGROUND ───────────────────────────────── */
+    .aurora-bg {
+      pointer-events: none;
+      position: fixed; inset: 0; z-index: -20;
+      overflow: hidden;
+    }
+    .aurora-blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.38;
+      will-change: transform;
+    }
+    @keyframes blob-a {
+      0%,100% { transform: translate(0,0) scale(1); }
+      33%      { transform: translate(6%,8%) scale(1.08); }
+      66%      { transform: translate(-4%,4%) scale(0.95); }
+    }
+    @keyframes blob-b {
+      0%,100% { transform: translate(0,0) scale(1); }
+      33%      { transform: translate(-8%,-6%) scale(1.1); }
+      66%      { transform: translate(5%,3%) scale(0.92); }
+    }
+    @keyframes blob-c {
+      0%,100% { transform: translate(0,0) scale(1); }
+      33%      { transform: translate(4%,-10%) scale(1.06); }
+      66%      { transform: translate(-6%,5%) scale(1.02); }
+    }
+
+    /* ── DOT HERO SECTION ─────────────────────────────────────── */
+    #dot-hero {
+      background: #f6f8fc;
+      padding: 80px 0 40px;
+      overflow: hidden;
+    }
+    #dot-hero-wrap {
+      position: relative;
+      height: clamp(200px, 32vh, 320px);
+      width: 100%;
+      mask-image: radial-gradient(ellipse 72% 90% at 50% 50%, #000 50%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 72% 90% at 50% 50%, #000 50%, transparent 100%);
+    }
+    #dot-hero-canvas { position: absolute; inset: 0; }
+    #dot-hero-controls {
+      display: flex; justify-content: center; gap: 6px;
+      margin-top: 24px;
+    }
+    .dot-hero-btn {
+      border: none; cursor: pointer;
+      padding: 10px 26px; border-radius: 999px;
+      font-size: 14px; font-weight: 700; font-family: inherit;
+      background: #fff;
+      color: #4b5578;
+      box-shadow: 0 1px 0 rgba(22,32,74,.06), 0 8px 24px -12px rgba(22,32,74,.25);
+      transition: background 0.2s, color 0.2s;
+    }
+    .dot-hero-btn[aria-pressed="true"] {
+      background: #16204a; color: #fff;
+    }
+    #dot-hero-desc {
+      text-align: center; font-size: 14px; color: #8590ad;
+      margin-top: 10px; min-height: 1.5em;
+    }
+    #dot-hero-heading {
+      text-align: center; padding: 0 20px; margin-top: 32px;
+    }
+    #dot-hero-heading h2 {
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 900; letter-spacing: -0.03em; line-height: 1;
+      color: #16204a;
+    }
+    #dot-hero-heading p {
+      font-size: 1.1rem; color: #4b5578;
+      max-width: 56ch; margin: 16px auto 0;
+      line-height: 1.6;
+    }
+
+    /* ── ROTATING WORDS ───────────────────────────────────────── */
+    .rotating-word-wrap {
+      position: relative; display: inline-grid;
+      justify-items: start; overflow: hidden;
+      text-align: left; vertical-align: bottom;
+    }
+    .rotating-word-sizer { visibility: hidden; }
+    .rotating-word-sizer, .rotating-word-active {
+      grid-column: 1; grid-row: 1;
+    }
+    .rotating-word-active {
+      position: absolute; top: 0; left: 0; width: 100%;
+    }
+    @keyframes wordIn  { from { transform:translateY(100%); opacity:0; filter:blur(6px); } to { transform:translateY(0); opacity:1; filter:blur(0); } }
+    @keyframes wordOut { from { transform:translateY(0); opacity:1; filter:blur(0); } to { transform:translateY(-100%); opacity:0; filter:blur(6px); } }
+    .rotating-word-active.entering { animation: wordIn  0.55s cubic-bezier(0.22,1,0.36,1) forwards; }
+    .rotating-word-active.leaving  { animation: wordOut 0.55s cubic-bezier(0.22,1,0.36,1) forwards; }
+
+    /* ── KEYWORD MARQUEE ──────────────────────────────────────── */
+    #keyword-marquee {
+      padding: 32px 0 48px;
+      overflow: hidden;
+      background: transparent;
+    }
+    .marquee-row {
+      display: flex; gap: 12px;
+      width: max-content;
+    }
+    .marquee-row-wrap {
+      overflow: hidden;
+      mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+      margin-bottom: 10px;
+    }
+    @keyframes marquee-fwd  { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+    @keyframes marquee-rev  { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+    .marquee-fwd { animation: marquee-fwd 32s linear infinite; }
+    .marquee-rev { animation: marquee-rev 36s linear infinite; }
+    .marquee-row:hover { animation-play-state: paused; }
+    .kw-pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 10px 20px; border-radius: 999px;
+      border: 1px solid rgba(22,32,74,0.1);
+      background: rgba(255,255,255,0.72);
+      backdrop-filter: blur(16px);
+      font-size: 13px; font-weight: 600; white-space: nowrap;
+      box-shadow: 0 4px 20px -12px rgba(15,23,42,.25);
+      color: #16204a;
+    }
+    .kw-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+
+    /* ── SPARKLES ─────────────────────────────────────────────── */
+    .sparkle-field {
+      pointer-events: none;
+      position: absolute; inset: 0; overflow: hidden;
+    }
+    .sparkle {
+      position: absolute; border-radius: 50%;
+    }
+    @keyframes sparkle-float {
+      0%,100% { transform: translateY(0) scale(0.6); opacity: 0; }
+      40%      { opacity: 0.9; }
+      50%      { transform: translateY(-24px) scale(1); opacity: 0.9; }
+      60%      { opacity: 0; }
+    }
+
   </style>
 </head>
 <body>
+
+<!-- AURORA BLOB BACKGROUND -->
+<div class="aurora-bg" aria-hidden="true">
+  <div class="aurora-blob" style="top:-20%;left:-15%;width:65vw;height:75vh;background:#8fb0ff;animation:blob-a 26s ease-in-out infinite;"></div>
+  <div class="aurora-blob" style="top:5%;right:-20%;width:55vw;height:70vh;background:#9ef0c4;animation:blob-b 30s ease-in-out infinite;"></div>
+  <div class="aurora-blob" style="bottom:-25%;left:10%;width:60vw;height:75vh;background:#cdb8ff;animation:blob-c 34s ease-in-out infinite;"></div>
+  <div class="aurora-blob" style="bottom:0%;right:5%;width:40vw;height:50vh;background:#ffc9a8;animation:blob-a 38s ease-in-out infinite reverse;"></div>
+</div>
 
 <!-- SCROLL PROGRESS BAR -->
 <div id="scroll-progress"></div>
@@ -1601,6 +1752,23 @@
 </section>
 
 <!-- ─────────────────────────────────────────────────────────── -->
+<!-- DOT HERO ─────────────────────────────────────────────────── -->
+<section id="dot-hero">
+  <div id="dot-hero-wrap">
+    <canvas id="dot-hero-canvas" aria-hidden="true"></canvas>
+  </div>
+  <div id="dot-hero-controls" role="group" aria-label="Show a technology">
+    <button class="dot-hero-btn" data-shape="ai"       aria-pressed="true">AI</button>
+    <button class="dot-hero-btn" data-shape="xr"       aria-pressed="false">XR</button>
+    <button class="dot-hero-btn" data-shape="robotics" aria-pressed="false">Robotics</button>
+  </div>
+  <p id="dot-hero-desc" aria-live="polite">Artificial Intelligence: Generative AI, LLMs, Computer Vision</p>
+  <div id="dot-hero-heading" class="reveal">
+    <h2>Build the future<br/>with emerging tech</h2>
+    <p>A hands-on minor at Inholland Amsterdam for creative and business students. Prototype with AI, XR, and robots for real clients.</p>
+  </div>
+</section>
+
 <!-- TECHNOLOGIES                                                 -->
 <!-- ─────────────────────────────────────────────────────────── -->
 <section id="technologies">
@@ -1652,6 +1820,8 @@
   </div>
 </section>
 
+<!-- KEYWORD MARQUEE ──────────────────────────────────────────── -->
+<div id="keyword-marquee" aria-hidden="true"></div>
 
 <!-- ─────────────────────────────────────────────────────────── -->
 <!-- THE LAB                                                      -->
@@ -2585,18 +2755,338 @@ document.querySelectorAll('.nav-cta, .apply-cta-btn').forEach(btn => {
 
 // ── CARD 3D TILT ────────────────────────────────────────────────
 document.querySelectorAll('.tech-card, .pcard').forEach(card => {
+  // Add glare element
+  const glare = document.createElement('div');
+  glare.style.cssText = 'pointer-events:none;position:absolute;inset:0;z-index:10;border-radius:inherit;opacity:0;mix-blend-mode:soft-light;transition:opacity 0.3s;';
+  card.style.position = 'relative';
+  card.appendChild(glare);
+
   card.addEventListener('mousemove', e => {
     const r = card.getBoundingClientRect();
-    const x = (e.clientX - r.left) / r.width  - 0.5;
-    const y = (e.clientY - r.top)  / r.height - 0.5;
-    card.style.transform = `perspective(600px) rotateY(${x * 8}deg) rotateX(${-y * 8}deg) translateZ(4px)`;
+    const x = (e.clientX - r.left) / r.width;
+    const y = (e.clientY - r.top)  / r.height;
+    const rx = (y - 0.5) * -8;
+    const ry = (x - 0.5) *  8;
+    card.style.transform = `perspective(600px) rotateX(${rx}deg) rotateY(${ry}deg) translateZ(4px)`;
+    glare.style.background = `radial-gradient(circle at ${x*100}% ${y*100}%, rgba(255,255,255,0.85), transparent 55%)`;
+    glare.style.opacity = '1';
   });
   card.addEventListener('mouseleave', () => {
     card.style.transition = 'transform 0.5s cubic-bezier(0.23,1,0.32,1)';
     card.style.transform = '';
+    glare.style.opacity = '0';
     setTimeout(() => { card.style.transition = ''; }, 500);
   });
 });
+
+// ── DOT HERO CANVAS ─────────────────────────────────────────────
+(function() {
+  const wrap   = document.getElementById('dot-hero-wrap');
+  const el     = document.getElementById('dot-hero-canvas');
+  if (!wrap || !el) return;
+  const ctx    = el.getContext('2d');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const BLUE   = [59, 108, 255];
+  const TEAL   = [24, 168, 120];
+  const BASE   = 0.1;
+  const BOUNDS = {
+    ai:       [2,  4, 95, 92],
+    xr:       [0, 21,100, 53],
+    robotics: [10, 2, 80, 94],
+  };
+
+  function mix(a, b, t) {
+    return `rgb(${a.map((x,i) => Math.round(x + (b[i]-x)*t)).join(',')})`;
+  }
+
+  function drawShape(ctx2, shape) {
+    ctx2.fillStyle = '#000'; ctx2.strokeStyle = '#000';
+    if (shape === 'ai') {
+      const star = (cx,cy,r,pinch) => {
+        const p = new Path2D(); const k = r*pinch;
+        p.moveTo(cx, cy-r);
+        p.quadraticCurveTo(cx+k,cy-k, cx+r,cy);
+        p.quadraticCurveTo(cx+k,cy+k, cx,cy+r);
+        p.quadraticCurveTo(cx-k,cy+k, cx-r,cy);
+        p.quadraticCurveTo(cx-k,cy-k, cx,cy-r);
+        ctx2.fill(p);
+      };
+      star(44,54,42,0.12); star(83,17,13,0.12); star(84,82,7,0.14);
+    }
+    if (shape === 'xr') {
+      const visor = new Path2D();
+      visor.roundRect(8,30,84,44,16);
+      visor.ellipse(31,52,13,11,0,0,Math.PI*2);
+      visor.ellipse(69,52,13,11,0,0,Math.PI*2);
+      visor.moveTo(41,74); visor.quadraticCurveTo(50,60,59,74); visor.closePath();
+      ctx2.fill(visor,'evenodd');
+      const strap = new Path2D();
+      strap.roundRect(0,45,9,14,3); strap.roundRect(91,45,9,14,3); strap.roundRect(30,21,40,8,4);
+      ctx2.fill(strap);
+    }
+    if (shape === 'robotics') {
+      const head = new Path2D();
+      head.roundRect(19,22,62,56,16);
+      head.moveTo(45,46); head.arc(37,46,8,0,Math.PI*2);
+      head.moveTo(71,46); head.arc(63,46,8,0,Math.PI*2);
+      head.moveTo(64,63); head.roundRect(36,60,28,7,3.5);
+      ctx2.fill(head,'evenodd');
+      const parts = new Path2D();
+      parts.roundRect(10,40,9,20,3); parts.roundRect(81,40,9,20,3);
+      parts.roundRect(48,10,4,12,2); parts.arc(50,8,5.5,0,Math.PI*2);
+      parts.roundRect(32,82,36,14,6);
+      ctx2.fill(parts);
+    }
+  }
+
+  function sample(cols, rows, shape) {
+    const S = 10;
+    const c2 = document.createElement('canvas');
+    c2.width = cols*S; c2.height = rows*S;
+    const c2x = c2.getContext('2d', {willReadFrequently:true});
+    const [bx,by,bw,bh] = BOUNDS[shape];
+    const k = Math.min((c2.width*0.9)/bw, (c2.height*0.94)/bh);
+    c2x.translate((c2.width-bw*k)/2 - bx*k, (c2.height-bh*k)/2 - by*k);
+    c2x.scale(k,k);
+    drawShape(c2x, shape);
+    const data = c2x.getImageData(0,0,c2.width,c2.height).data;
+    const out  = new Float32Array(cols*rows);
+    for (let i=0;i<cols;i++) for (let j=0;j<rows;j++) {
+      let sum=0;
+      for (let y=0;y<S;y+=2) for (let x=0;x<S;x+=2)
+        sum += data[((j*S+y)*c2.width+(i*S+x))*4+3];
+      out[j*cols+i] = BASE + (1-BASE)*(sum/(25*255));
+    }
+    return out;
+  }
+
+  let grid = null, raf=0, running=false, current='ai';
+  const pointer = {x:-9999,y:-9999,on:false};
+
+  function build() {
+    const w = wrap.clientWidth, h = wrap.clientHeight;
+    const dpr = Math.min(window.devicePixelRatio||1, 2);
+    el.width = Math.round(w*dpr); el.height = Math.round(h*dpr);
+    el.style.width = w+'px'; el.style.height = h+'px';
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    const cell = Math.max(9, Math.min(13, w/80));
+    const cols = Math.floor(w/cell), rows = Math.floor(h/cell);
+    const n = cols*rows;
+    const prev = grid;
+    grid = {
+      cols,rows,cell,
+      ox:(w-cols*cell)/2+cell/2, oy:(h-rows*cell)/2+cell/2,
+      s:new Float32Array(n), v:new Float32Array(n),
+      t:new Float32Array(n), start:new Float32Array(n),
+      next:new Float32Array(n), dx:new Float32Array(n), dy:new Float32Array(n),
+      color:Array.from({length:n},(_,k)=>mix(BLUE,TEAL,(k%cols)/Math.max(1,cols-1))),
+    };
+    const target = sample(cols, rows, current);
+    grid.t.set(target); grid.next.set(target);
+    if (reduce||prev) grid.s.set(target);
+  }
+
+  function draw() {
+    const g = grid;
+    ctx.clearRect(0,0,el.width,el.height);
+    for (let j=0;j<g.rows;j++) for (let i=0;i<g.cols;i++) {
+      const k = j*g.cols+i;
+      const s = Math.max(0,g.s[k]);
+      const r = g.cell*(0.07+0.36*s);
+      ctx.globalAlpha = 0.16+0.84*Math.min(1,s);
+      ctx.fillStyle = g.color[k];
+      ctx.beginPath();
+      ctx.arc(g.ox+i*g.cell+g.dx[k], g.oy+j*g.cell+g.dy[k], r, 0, Math.PI*2);
+      ctx.fill();
+    }
+    ctx.globalAlpha=1;
+  }
+
+  function step(now) {
+    const g=grid; let moving=false; const R=g.cell*5;
+    for (let j=0;j<g.rows;j++) for (let i=0;i<g.cols;i++) {
+      const k=j*g.cols+i;
+      if (now>=g.start[k]) g.t[k]=g.next[k];
+      g.v[k]=(g.v[k]+(g.t[k]-g.s[k])*0.09)*0.8;
+      g.s[k]+=g.v[k];
+      let tx=0,ty=0;
+      if (pointer.on) {
+        const px=g.ox+i*g.cell-pointer.x, py=g.oy+j*g.cell-pointer.y;
+        const d=Math.hypot(px,py);
+        if (d<R&&d>0.01) { const f=(1-d/R)**2*g.cell*1.6; tx=(px/d)*f; ty=(py/d)*f; }
+      }
+      g.dx[k]+=(tx-g.dx[k])*0.18; g.dy[k]+=(ty-g.dy[k])*0.18;
+      if (Math.abs(g.v[k])>0.0005||Math.abs(g.t[k]-g.s[k])>0.002||
+          Math.abs(g.dx[k]-tx)>0.05||Math.abs(g.dy[k]-ty)>0.05||now<g.start[k])
+        moving=true;
+    }
+    draw();
+    if (moving||pointer.on) raf=requestAnimationFrame(step); else running=false;
+  }
+
+  function start() {
+    if (reduce) { draw(); return; }
+    if (running) return; running=true; raf=requestAnimationFrame(step);
+  }
+
+  function retarget(shape, from) {
+    from = from||'left'; current=shape;
+    const g=grid, target=sample(g.cols,g.rows,shape), now=performance.now();
+    for (let j=0;j<g.rows;j++) for (let i=0;i<g.cols;i++) {
+      const k=j*g.cols+i;
+      const u=i/g.cols, w=j/g.rows;
+      const delay = from==='center'
+        ? Math.hypot(u-0.5,(w-0.5)*(g.rows/g.cols))*1400
+        : u*520+Math.sin(w*9+u*4)*40;
+      g.next[k]=target[k]; g.start[k]=now+Math.max(0,delay);
+    }
+    if (reduce) g.s.set(target);
+    start();
+  }
+
+  function init() {
+    if (wrap.clientWidth === 0) { requestAnimationFrame(init); return; }
+    build();
+    if (!reduce) { grid.s.fill(0); grid.t.fill(0); retarget('ai','center'); } else draw();
+  }
+  requestAnimationFrame(init);
+
+  const ro = new ResizeObserver(()=>{ build(); draw(); });
+  ro.observe(wrap);
+
+  wrap.addEventListener('pointermove', e => {
+    if (reduce||e.pointerType!=='mouse') return;
+    const r=el.getBoundingClientRect();
+    pointer.x=e.clientX-r.left; pointer.y=e.clientY-r.top; pointer.on=true; start();
+  });
+  wrap.addEventListener('pointerleave', ()=>{ pointer.on=false; start(); });
+
+  const io = new IntersectionObserver(([entry])=>{
+    if (!entry.isIntersecting) { cancelAnimationFrame(raf); running=false; } else start();
+  });
+  io.observe(wrap);
+
+  const DESCS = {
+    ai:       'Artificial Intelligence: Generative AI, LLMs, Computer Vision',
+    xr:       'Extended Reality: VR, AR, Mixed Reality, Spatial Design',
+    robotics: 'Robotics & IoT: Social Robots, Raspberry Pi, Interactive Systems',
+  };
+  document.querySelectorAll('.dot-hero-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.dot-hero-btn').forEach(b=>b.setAttribute('aria-pressed','false'));
+      btn.setAttribute('aria-pressed','true');
+      const shape = btn.dataset.shape;
+      retarget(shape);
+      document.getElementById('dot-hero-desc').textContent = DESCS[shape];
+    });
+  });
+})();
+
+// ── ROTATING WORDS ──────────────────────────────────────────────
+(function() {
+  const targets = document.querySelectorAll('[data-rotate-words]');
+  targets.forEach(el => {
+    const words = el.dataset.rotateWords.split('|');
+    const interval = parseInt(el.dataset.rotateInterval||'2200', 10);
+    let idx = 0;
+
+    // Build structure
+    el.classList.add('rotating-word-wrap');
+    el.innerHTML = '';
+    const sizer = document.createElement('span');
+    sizer.className = 'rotating-word-sizer';
+    sizer.textContent = words.reduce((a,b)=>a.length>b.length?a:b);
+    const active = document.createElement('span');
+    active.className = 'rotating-word-active';
+    active.textContent = words[0];
+    el.appendChild(sizer); el.appendChild(active);
+
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    setInterval(() => {
+      const next = (idx+1) % words.length;
+      active.classList.remove('entering');
+      active.classList.add('leaving');
+      setTimeout(() => {
+        idx = next;
+        active.textContent = words[idx];
+        active.classList.remove('leaving');
+        active.classList.add('entering');
+      }, 300);
+    }, interval);
+  });
+})();
+
+// ── KEYWORD MARQUEE ─────────────────────────────────────────────
+(function() {
+  const container = document.getElementById('keyword-marquee');
+  if (!container) return;
+  const rows = [
+    [
+      {text:'Generative AI',    color:'#3b6cff'},
+      {text:'Extended Reality', color:'#8b5cf6'},
+      {text:'Robotics',         color:'#22c55e'},
+      {text:'Machine Learning', color:'#3b6cff'},
+      {text:'Spatial Design',   color:'#14b8a6'},
+      {text:'LLMs',             color:'#3b6cff'},
+      {text:'VR / AR',          color:'#8b5cf6'},
+      {text:'IoT',              color:'#22c55e'},
+      {text:'Computer Vision',  color:'#ff9f6b'},
+      {text:'Unreal Engine',    color:'#8b5cf6'},
+    ],
+    [
+      {text:'Human-Robot Interaction', color:'#22c55e'},
+      {text:'Prompt Engineering',      color:'#3b6cff'},
+      {text:'Mixed Reality',           color:'#8b5cf6'},
+      {text:'AI Ethics',               color:'#ff9f6b'},
+      {text:'Digital Twins',           color:'#14b8a6'},
+      {text:'Raspberry Pi',            color:'#22c55e'},
+      {text:'Prototype & Test',        color:'#3b6cff'},
+      {text:'Spatial Audio',           color:'#8b5cf6'},
+      {text:'Smart Environments',      color:'#14b8a6'},
+    ],
+  ];
+  rows.forEach((row, ri) => {
+    const wrap = document.createElement('div');
+    wrap.className = 'marquee-row-wrap';
+    const list = document.createElement('ul');
+    list.className = `marquee-row ${ri%2===0?'marquee-fwd':'marquee-rev'}`;
+    list.style.listStyle = 'none'; list.style.margin='0'; list.style.padding='0';
+    const doubled = [...row, ...row];
+    doubled.forEach((item, i) => {
+      const li = document.createElement('li');
+      if (i>=row.length) li.setAttribute('aria-hidden','true');
+      li.className = 'kw-pill';
+      li.innerHTML = `<span class="kw-dot" style="background:${item.color}"></span>${item.text}`;
+      list.appendChild(li);
+    });
+    wrap.appendChild(list);
+    container.appendChild(wrap);
+  });
+})();
+
+// ── SPARKLES IN DOT HERO ────────────────────────────────────────
+(function() {
+  const field = document.getElementById('dot-hero-wrap');
+  if (!field || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const SPARKS = Array.from({length:14},(_,i)=>({
+    left:(i*53)%100, top:(i*37+11)%100,
+    size:4+((i*7)%6), delay:(i%6)*0.7,
+    dur:5+(i%5),
+    color:['#3b6cff','#8b5cf6','#22c55e','#14b8a6','#ff9f6b'][i%5],
+  }));
+  const sf = document.createElement('div');
+  sf.className='sparkle-field';
+  SPARKS.forEach(s=>{
+    const sp=document.createElement('span');
+    sp.className='sparkle';
+    sp.style.cssText=`left:${s.left}%;top:${s.top}%;width:${s.size}px;height:${s.size}px;`+
+      `background:${s.color};box-shadow:0 0 10px ${s.color};`+
+      `animation:sparkle-float ${s.dur}s ${s.delay}s ease-in-out infinite;`;
+    sf.appendChild(sp);
+  });
+  field.appendChild(sf);
+})();
 </script>
 </body>
 </html>
