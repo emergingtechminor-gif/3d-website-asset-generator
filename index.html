@@ -1150,7 +1150,6 @@
       .team-grid, .partners-grid { grid-template-columns: 1fr; }
     }
 
-
     /* ── DYNAMIC ENHANCEMENTS ───────────────────────────────────── */
 
     /* Custom cursor */
@@ -1161,8 +1160,7 @@
       background: var(--primary);
       pointer-events: none;
       transform: translate(-50%, -50%);
-      transition: transform 0.1s, width 0.2s, height 0.2s, opacity 0.2s;
-      mix-blend-mode: normal;
+      transition: width 0.2s, height 0.2s, opacity 0.2s;
     }
     #cursor-ring {
       position: fixed; top: 0; left: 0; z-index: 99998;
@@ -1170,197 +1168,120 @@
       border: 1.5px solid rgba(63,142,249,0.4);
       pointer-events: none;
       transform: translate(-50%, -50%);
-      transition: transform 0.18s cubic-bezier(0.23,1,0.32,1),
-                  width 0.3s, height 0.3s, border-color 0.3s, opacity 0.3s;
+      transition: width 0.3s, height 0.3s, border-color 0.3s, opacity 0.3s;
     }
-    body:has(a:hover, button:hover) #cursor-ring {
-      width: 56px; height: 56px;
-      border-color: rgba(63,142,249,0.7);
-    }
-    body:has(a:hover, button:hover) #cursor-dot {
-      width: 4px; height: 4px;
-    }
-
-    /* Aurora / mesh gradient background for dark sections */
-    @keyframes auroraShift {
-      0%   { background-position: 0% 50%; }
-      50%  { background-position: 100% 50%; }
-      100% { background-position: 0% 50%; }
-    }
-    #stats, #apply {
-      background: linear-gradient(
-        135deg,
-        #1a1f2e 0%,
-        #252827 25%,
-        #1a2a1a 50%,
-        #1f1a2e 75%,
-        #252827 100%
-      ) !important;
-      background-size: 400% 400% !important;
-      animation: auroraShift 12s ease infinite !important;
-    }
-
-    /* Noise texture overlay on dark sections */
-    #stats::before, #apply::before {
-      content: '';
-      position: absolute; inset: 0;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
-      pointer-events: none; opacity: 0.4;
-    }
-
-    /* Animated gradient border on cards */
-    @property --angle {
-      syntax: '<angle>';
-      initial-value: 0deg;
-      inherits: false;
-    }
-    @keyframes rotateBorder { to { --angle: 360deg; } }
-
-    .pcard, .tech-card, .fact-row, .conf-item {
-      position: relative;
-    }
-    .pcard::before, .tech-card::before, .conf-item::before {
-      content: '';
-      position: absolute; inset: -1px;
-      border-radius: inherit;
-      background: conic-gradient(
-        from var(--angle),
-        transparent 70%,
-        rgba(63,142,249,0.6) 80%,
-        rgba(180,167,244,0.6) 90%,
-        rgba(161,255,178,0.4) 95%,
-        transparent 100%
-      );
-      opacity: 0;
-      transition: opacity 0.3s;
-      animation: rotateBorder 3s linear infinite paused;
-      z-index: 0;
-    }
-    .pcard:hover::before, .tech-card:hover::before, .conf-item:hover::before {
-      opacity: 1;
-      animation-play-state: running;
-    }
-    .pcard > *, .tech-card > *, .conf-item > * { position: relative; z-index: 1; }
-
-    /* Shimmer on badges and pills */
-    @keyframes shimmer {
-      0%   { background-position: -200% center; }
-      100% { background-position: 200% center; }
-    }
-    .hero-badge {
-      background: linear-gradient(
-        90deg,
-        rgba(161,255,178,0.08) 0%,
-        rgba(161,255,178,0.22) 40%,
-        rgba(161,255,178,0.08) 100%
-      );
-      background-size: 200% auto;
-      animation: shimmer 3s linear infinite;
-    }
-    .tech-pill {
-      background-size: 200% auto;
-      animation: shimmer 4s linear infinite;
-    }
-
-    /* Pulsing dot on hero badge */
-    .hero-badge::before {
-      content: '';
-      display: inline-block;
-      width: 6px; height: 6px;
-      border-radius: 50%;
-      background: var(--secondary);
-      margin-right: 8px;
-      animation: pulse-dot 2s ease-in-out infinite;
-      vertical-align: middle;
-    }
-    @keyframes pulse-dot {
-      0%, 100% { opacity: 1; transform: scale(1); box-shadow: 0 0 0 0 rgba(161,255,178,0.4); }
-      50%       { opacity: 0.7; transform: scale(0.85); box-shadow: 0 0 0 6px rgba(161,255,178,0); }
-    }
-
-    /* Gradient animated text for section titles */
-    .section-title .accent {
-      background: linear-gradient(90deg, var(--primary), var(--accent), var(--secondary), var(--primary));
-      background-size: 300% auto;
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-      animation: shimmer 4s linear infinite;
-    }
-
-    /* Smooth stagger reveals */
-    .reveal {
-      opacity: 0;
-      transform: translateY(28px);
-      transition: opacity 0.7s cubic-bezier(0.16,1,0.3,1),
-                  transform 0.7s cubic-bezier(0.16,1,0.3,1);
-    }
-    .reveal.in { opacity: 1; transform: translateY(0); }
-    .reveal.d1 { transition-delay: 0.1s; }
-    .reveal.d2 { transition-delay: 0.2s; }
-    .reveal.d3 { transition-delay: 0.3s; }
-    .reveal.d4 { transition-delay: 0.4s; }
-
-    /* Card 3D tilt */
-    .tech-card, .pcard {
-      transform-style: preserve-3d;
-      will-change: transform;
-    }
-
-    /* Magnetic button glow */
-    .nav-cta, .apply-cta-btn {
-      transition: opacity 0.2s, transform 0.4s cubic-bezier(0.23,1,0.32,1),
-                  box-shadow 0.3s;
-    }
-    .nav-cta:hover, .apply-cta-btn:hover {
-      box-shadow: 0 0 32px rgba(63,142,249,0.5), 0 2px 12px rgba(63,142,249,0.35) !important;
-    }
+    .cursor-hover #cursor-ring { width: 56px; height: 56px; border-color: rgba(63,142,249,0.7); }
+    .cursor-hover #cursor-dot  { width: 4px; height: 4px; }
 
     /* Scroll progress bar */
     #scroll-progress {
       position: fixed; top: 0; left: 0; z-index: 9000;
       height: 2px; width: 0%;
       background: linear-gradient(90deg, var(--primary), var(--accent), var(--secondary));
-      transition: width 0.1s linear;
       pointer-events: none;
     }
 
-    /* Floating nav pill */
-    #navbar.scrolled .nav-logo-mark {
-      box-shadow: 0 0 16px rgba(161,255,178,0.3);
+    /* Aurora animated background for dark sections */
+    @keyframes auroraShift {
+      0%   { background-position: 0% 50%; }
+      50%  { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    #stats {
+      background: linear-gradient(135deg, #1a1f2e 0%, #252827 25%, #1a2a1a 50%, #1f1a2e 75%, #252827 100%) !important;
+      background-size: 400% 400% !important;
+      animation: auroraShift 12s ease infinite !important;
+    }
+    #apply {
+      background: linear-gradient(135deg, #1a1f2e 0%, #252827 25%, #1a2a1a 50%, #1f1a2e 75%, #252827 100%) !important;
+      background-size: 400% 400% !important;
+      animation: auroraShift 14s ease infinite !important;
     }
 
-    /* Glow on team avatars */
-    .team-avatar {
-      transition: transform 0.3s cubic-bezier(0.23,1,0.32,1), box-shadow 0.3s;
-    }
-    .team-card:hover .team-avatar {
-      transform: scale(1.07);
-      box-shadow: 0 8px 32px rgba(63,142,249,0.25);
-    }
+    /* Animated gradient border on card hover */
+    @keyframes rotateBorder { to { --angle: 360deg; } }
+    @property --angle { syntax: '<angle>'; initial-value: 0deg; inherits: false; }
 
-    /* Glowing underline on nav links */
-    .nav-links a {
-      position: relative;
-    }
-    .nav-links a::after {
+    .pcard, .tech-card, .conf-item { position: relative; }
+    .pcard::before, .tech-card::before, .conf-item::before {
       content: '';
-      position: absolute; bottom: -3px; left: 0;
-      width: 0; height: 1.5px;
-      background: var(--primary);
+      position: absolute; inset: -1px;
+      border-radius: inherit;
+      background: conic-gradient(from var(--angle), transparent 70%, rgba(63,142,249,0.6) 80%, rgba(180,167,244,0.6) 90%, rgba(161,255,178,0.4) 95%, transparent 100%);
+      opacity: 0;
+      transition: opacity 0.3s;
+      animation: rotateBorder 3s linear infinite paused;
+      z-index: 0;
+    }
+    .pcard:hover::before, .tech-card:hover::before, .conf-item:hover::before {
+      opacity: 1; animation-play-state: running;
+    }
+    .pcard > *, .tech-card > *, .conf-item > * { position: relative; z-index: 1; }
+
+    /* Shimmer on badges */
+    @keyframes shimmer { 0% { background-position: -200% center; } 100% { background-position: 200% center; } }
+    .hero-badge {
+      background: linear-gradient(90deg, rgba(161,255,178,0.08) 0%, rgba(161,255,178,0.22) 40%, rgba(161,255,178,0.08) 100%);
+      background-size: 200% auto;
+      animation: shimmer 3s linear infinite;
+    }
+
+    /* Pulsing dot on hero badge */
+    .hero-badge::before {
+      content: ''; display: inline-block;
+      width: 6px; height: 6px; border-radius: 50%;
+      background: var(--secondary); margin-right: 8px;
+      animation: pulseDot 2s ease-in-out infinite; vertical-align: middle;
+    }
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50%       { opacity: 0.5; transform: scale(0.8); }
+    }
+
+    /* Animated gradient section title accent */
+    .section-title .accent {
+      background: linear-gradient(90deg, var(--primary), var(--accent), var(--secondary), var(--primary));
+      background-size: 300% auto;
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: shimmer 4s linear infinite;
+    }
+
+    /* Smooth stagger reveals */
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.7s cubic-bezier(0.16,1,0.3,1), transform 0.7s cubic-bezier(0.16,1,0.3,1); }
+    .reveal.in { opacity: 1; transform: translateY(0); }
+    .reveal.d1 { transition-delay: 0.1s; }
+    .reveal.d2 { transition-delay: 0.2s; }
+    .reveal.d3 { transition-delay: 0.3s; }
+    .reveal.d4 { transition-delay: 0.4s; }
+
+    /* Magnetic button glow */
+    .nav-cta, .apply-cta-btn {
+      transition: opacity 0.2s, transform 0.4s cubic-bezier(0.23,1,0.32,1), box-shadow 0.3s !important;
+    }
+    .nav-cta:hover, .apply-cta-btn:hover {
+      box-shadow: 0 0 32px rgba(63,142,249,0.5), 0 2px 12px rgba(63,142,249,0.35) !important;
+    }
+
+    /* Team avatar glow on hover */
+    .team-avatar { transition: transform 0.3s cubic-bezier(0.23,1,0.32,1), box-shadow 0.3s; }
+    .team-card:hover .team-avatar { transform: scale(1.07); box-shadow: 0 8px 32px rgba(63,142,249,0.25); }
+
+    /* Nav link underline animation */
+    .nav-links a { position: relative; }
+    .nav-links a::after {
+      content: ''; position: absolute; bottom: -3px; left: 0;
+      width: 0; height: 1.5px; background: var(--primary);
       transition: width 0.3s cubic-bezier(0.23,1,0.32,1);
     }
     .nav-links a:hover::after { width: 100%; }
 
-    /* Section entrance: left-side color bar */
+    /* Dot before section labels */
     .section-label::before {
-      content: '';
-      display: inline-block;
-      width: 6px; height: 6px; border-radius: 50%;
-      background: currentColor;
-      margin-right: 8px;
-      vertical-align: middle;
-      opacity: 0.7;
+      content: ''; display: inline-block;
+      width: 5px; height: 5px; border-radius: 50%;
+      background: currentColor; margin-right: 7px;
+      vertical-align: middle; opacity: 0.7;
     }
 
   </style>
@@ -1369,7 +1290,6 @@
 
 <!-- SCROLL PROGRESS BAR -->
 <div id="scroll-progress"></div>
-
 <!-- CUSTOM CURSOR -->
 <div id="cursor-dot"></div>
 <div id="cursor-ring"></div>
@@ -2624,15 +2544,13 @@ function handleNewsletterSubmit(e, source) {
 // ── CUSTOM CURSOR ────────────────────────────────────────────────
 const cursorDot  = document.getElementById('cursor-dot');
 const cursorRing = document.getElementById('cursor-ring');
-let mouseX = 0, mouseY = 0;
-let ringX = 0, ringY = 0;
+let mouseX = 0, mouseY = 0, ringX = 0, ringY = 0;
 
 document.addEventListener('mousemove', e => {
   mouseX = e.clientX; mouseY = e.clientY;
   cursorDot.style.left = mouseX + 'px';
   cursorDot.style.top  = mouseY + 'px';
 });
-
 (function animateCursor() {
   ringX += (mouseX - ringX) * 0.14;
   ringY += (mouseY - ringY) * 0.14;
@@ -2640,15 +2558,11 @@ document.addEventListener('mousemove', e => {
   cursorRing.style.top  = ringY + 'px';
   requestAnimationFrame(animateCursor);
 })();
-
-// Hide cursor when leaving window
-document.addEventListener('mouseleave', () => {
-  cursorDot.style.opacity  = '0';
-  cursorRing.style.opacity = '0';
-});
-document.addEventListener('mouseenter', () => {
-  cursorDot.style.opacity  = '1';
-  cursorRing.style.opacity = '1';
+document.addEventListener('mouseleave', () => { cursorDot.style.opacity = '0'; cursorRing.style.opacity = '0'; });
+document.addEventListener('mouseenter', () => { cursorDot.style.opacity = '1'; cursorRing.style.opacity = '1'; });
+document.querySelectorAll('a, button').forEach(el => {
+  el.addEventListener('mouseenter', () => document.body.classList.add('cursor-hover'));
+  el.addEventListener('mouseleave', () => document.body.classList.remove('cursor-hover'));
 });
 
 // ── SCROLL PROGRESS BAR ─────────────────────────────────────────
@@ -2661,40 +2575,28 @@ window.addEventListener('scroll', () => {
 // ── MAGNETIC BUTTONS ────────────────────────────────────────────
 document.querySelectorAll('.nav-cta, .apply-cta-btn').forEach(btn => {
   btn.addEventListener('mousemove', e => {
-    const r  = btn.getBoundingClientRect();
+    const r = btn.getBoundingClientRect();
     const dx = (e.clientX - r.left - r.width  / 2) * 0.35;
     const dy = (e.clientY - r.top  - r.height / 2) * 0.35;
     btn.style.transform = `translate(${dx}px, ${dy}px)`;
   });
-  btn.addEventListener('mouseleave', () => {
-    btn.style.transform = '';
-  });
+  btn.addEventListener('mouseleave', () => { btn.style.transform = ''; });
 });
 
 // ── CARD 3D TILT ────────────────────────────────────────────────
 document.querySelectorAll('.tech-card, .pcard').forEach(card => {
   card.addEventListener('mousemove', e => {
-    const r  = card.getBoundingClientRect();
-    const x  = (e.clientX - r.left) / r.width  - 0.5;
-    const y  = (e.clientY - r.top)  / r.height - 0.5;
+    const r = card.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width  - 0.5;
+    const y = (e.clientY - r.top)  / r.height - 0.5;
     card.style.transform = `perspective(600px) rotateY(${x * 8}deg) rotateX(${-y * 8}deg) translateZ(4px)`;
   });
   card.addEventListener('mouseleave', () => {
-    card.style.transform = '';
     card.style.transition = 'transform 0.5s cubic-bezier(0.23,1,0.32,1)';
+    card.style.transform = '';
     setTimeout(() => { card.style.transition = ''; }, 500);
   });
 });
-
-// ── PARALLAX ON SECTION LABELS ──────────────────────────────────
-window.addEventListener('scroll', () => {
-  document.querySelectorAll('.section-title').forEach(el => {
-    const r    = el.getBoundingClientRect();
-    const mid  = window.innerHeight / 2;
-    const dist = (r.top + r.height / 2 - mid) / mid;
-    el.style.transform = `translateY(${dist * -6}px)`;
-  });
-}, { passive: true });
 </script>
 </body>
 </html>
