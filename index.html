@@ -136,114 +136,100 @@
     #hero-sticky {
       position: sticky; top: 0;
       height: 100vh; overflow: hidden;
-      display: flex; align-items: center; justify-content: center;
-      background: var(--foreground);
+      display: flex;
+      background: #050810;
     }
 
-    /* Animated gradient background */
+    /* Spotlight effect (follows mouse) */
+    #hero-spotlight {
+      position: absolute; border-radius: 50%;
+      width: 500px; height: 500px;
+      background: radial-gradient(circle at center, rgba(255,255,255,0.08) 0%, transparent 70%);
+      filter: blur(30px);
+      pointer-events: none; z-index: 1;
+      transform: translate(-50%, -50%);
+      transition: opacity 0.3s;
+      opacity: 0;
+    }
+
+    /* Subtle grid */
     #hero-sticky::before {
       content: '';
-      position: absolute; inset: 0;
-      background: radial-gradient(ellipse 80% 60% at 20% 40%, rgba(63,142,249,0.3) 0%, transparent 60%),
-                  radial-gradient(ellipse 60% 50% at 80% 60%, rgba(161,255,178,0.18) 0%, transparent 55%),
-                  radial-gradient(ellipse 100% 80% at 50% 100%, rgba(22,32,74,0.6) 0%, transparent 70%),
-                  var(--foreground);
-      animation: heroGradientShift 10s ease-in-out infinite alternate;
-    }
-    @keyframes heroGradientShift {
-      0%   { background-position: 20% 40%, 80% 60%, 50% 100%; opacity: 1; }
-      33%  { background-position: 25% 35%, 75% 65%, 50% 100%; opacity: 0.9; }
-      66%  { background-position: 15% 50%, 85% 50%, 50% 100%; opacity: 0.95; }
-      100% { background-position: 22% 42%, 78% 58%, 50% 100%; opacity: 1; }
-    }
-
-    /* Floating orbs */
-    .hero-orb {
-      position: absolute; border-radius: 50%;
-      filter: blur(60px); pointer-events: none;
-      animation: orbFloat linear infinite;
-    }
-    .hero-orb-1 {
-      width: 420px; height: 420px;
-      background: rgba(63,142,249,0.18);
-      top: -10%; left: -8%;
-      animation-duration: 18s;
-    }
-    .hero-orb-2 {
-      width: 320px; height: 320px;
-      background: rgba(161,255,178,0.14);
-      bottom: 5%; right: -5%;
-      animation-duration: 22s;
-      animation-delay: -6s;
-    }
-    .hero-orb-3 {
-      width: 240px; height: 240px;
-      background: rgba(180,167,244,0.16);
-      top: 40%; left: 55%;
-      animation-duration: 15s;
-      animation-delay: -3s;
-    }
-    @keyframes orbFloat {
-      0%   { transform: translate(0, 0) scale(1); }
-      25%  { transform: translate(30px, -20px) scale(1.08); }
-      50%  { transform: translate(15px, 30px) scale(0.95); }
-      75%  { transform: translate(-20px, 10px) scale(1.05); }
-      100% { transform: translate(0, 0) scale(1); }
-    }
-
-    /* Grid overlay */
-    #hero-sticky::after {
-      content: '';
-      position: absolute; inset: 0; pointer-events: none;
+      position: absolute; inset: 0; pointer-events: none; z-index: 0;
       background-image:
-        linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
-      background-size: 60px 60px;
-      mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 0%, transparent 100%);
+        linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+      background-size: 56px 56px;
+    }
+
+    /* Left pane — text */
+    #hero-left {
+      position: relative; z-index: 2;
+      flex: 0 0 50%; display: flex;
+      flex-direction: column; justify-content: center;
+      padding: 80px 56px 80px 64px;
+    }
+    @media (max-width: 768px) {
+      #hero-left { flex: 1; padding: 100px 32px 60px; }
+      #hero-right { display: none; }
+    }
+
+    /* Right pane — Spline */
+    #hero-right {
+      flex: 0 0 50%; position: relative; z-index: 2;
+      overflow: hidden;
+    }
+    #hero-right canvas,
+    #hero-right spline-viewer {
+      width: 100% !important;
+      height: 100% !important;
+      display: block;
+    }
+    /* Spline loader */
+    #spline-loader {
+      position: absolute; inset: 0;
+      display: flex; align-items: center; justify-content: center;
+      background: transparent; pointer-events: none;
+      transition: opacity 0.6s;
+    }
+    #spline-loader.hidden { opacity: 0; }
+    .spline-spinner {
+      width: 36px; height: 36px; border-radius: 50%;
+      border: 2px solid rgba(255,255,255,0.1);
+      border-top-color: var(--secondary);
+      animation: spin 0.9s linear infinite;
     }
 
     #main-video { display: none; }
     #video-canvas { display: none; }
 
-
-    /* dark scrim so text reads over video */
-    .hero-scrim {
-      position: absolute; inset: 0;
-      background: linear-gradient(
-        160deg,
-        rgba(37,40,39,0.50) 0%,
-        rgba(37,40,39,0.20) 45%,
-        rgba(37,40,39,0.60) 100%
-      );
-      pointer-events: none;
-    }
-
-    /* intro text */
-    #hero-intro {
-      position: absolute; inset: 0; z-index: 2;
-      display: flex; flex-direction: column;
-      align-items: center; justify-content: center;
-      text-align: center; padding: 24px;
-      pointer-events: none;
-      transition: opacity 0.3s;
-    }
     .hero-badge {
       display: inline-flex; align-items: center; gap: 8px;
       font-size: 11px; font-weight: 600;
       letter-spacing: 0.18em; text-transform: uppercase;
       color: var(--secondary);
-      background: rgba(161,255,178,0.12);
-      border: 1px solid rgba(161,255,178,0.3);
+      background: rgba(161,255,178,0.1);
+      border: 1px solid rgba(161,255,178,0.25);
       padding: 6px 16px; border-radius: 999px;
-      margin-bottom: 24px;
+      margin-bottom: 28px; width: fit-content;
+    }
+    #hero-intro {
+      display: flex; flex-direction: column;
+      align-items: flex-start; text-align: left;
     }
     #hero-intro h1 {
-      font-size: clamp(52px, 11vw, 120px);
-      font-weight: 900; line-height: 0.9;
+      font-size: clamp(44px, 7vw, 88px);
+      font-weight: 900; line-height: 0.88;
       letter-spacing: -0.04em; color: #fff;
+      margin-bottom: 24px;
     }
     #hero-intro h1 .outline {
       color: var(--secondary);
+    }
+    #hero-intro .hero-desc {
+      font-size: 16px; line-height: 1.65;
+      color: rgba(255,255,255,0.55);
+      max-width: 38ch; margin-bottom: 36px;
     }
     .hero-scroll-hint {
       margin-top: 52px;
@@ -1752,69 +1738,58 @@
 </nav>
 
 <!-- ─────────────────────────────────────────────────────────── -->
-<!-- HERO — SCROLL-DRIVEN VIDEO                                  -->
+<!-- HERO — SPLINE 3D SPLIT LAYOUT                               -->
 <!-- ─────────────────────────────────────────────────────────── -->
 <section id="hero-scroll">
   <div id="hero-sticky">
 
-    <video
-      id="main-video"
-      src="hero-video-new.mp4"
-      muted
-      playsinline
-      preload="auto"
-    ></video>
+    <video id="main-video" src="" style="display:none"></video>
+    <canvas id="video-canvas" style="display:none"></canvas>
 
-    <!-- Canvas replaces the video for display after frame extraction -->
-    <canvas id="video-canvas"></canvas>
+    <!-- Spotlight follows cursor -->
+    <div id="hero-spotlight"></div>
 
-    <!-- Floating orbs -->
-    <div class="hero-orb hero-orb-1"></div>
-    <div class="hero-orb hero-orb-2"></div>
-    <div class="hero-orb hero-orb-3"></div>
-
-    <div class="hero-scrim"></div>
-
-    <div id="hero-intro">
-      <div class="hero-badge">
-        International Minor · Inholland University of Applied Sciences
-      </div>
-      <h1>EMERGING<br /><span class="outline">TECH</span></h1>
-      <p class="hero-minor-label">MINOR + LAB</p>
-      <div class="hero-chips">
-        <span class="hero-chip">30 Credits</span>
-        <span class="hero-chip">6 Months · Sept–Jan</span>
-        <span class="hero-chip">English Taught</span>
-        <span class="hero-chip">Amsterdam</span>
-      </div>
-      <div class="hero-scroll-hint">
-        <span>Scroll to explore</span>
-        <div class="scroll-arrow"></div>
+    <!-- Left: text -->
+    <div id="hero-left">
+      <div id="hero-intro">
+        <div class="hero-badge">
+          International Minor · Inholland University of Applied Sciences
+        </div>
+        <h1>EMERGING<br /><span class="outline">TECH</span></h1>
+        <p class="hero-desc">A 6-month full-time minor in AI, Extended Reality, and Robotics — no coding required. Build the future, based in Amsterdam.</p>
+        <div class="hero-chips">
+          <span class="hero-chip">30 Credits</span>
+          <span class="hero-chip">6 Months · Sept–Jan</span>
+          <span class="hero-chip">English Taught</span>
+          <span class="hero-chip">Amsterdam</span>
+        </div>
+        <div class="hero-scroll-hint" style="margin-top:40px;align-self:flex-start;">
+          <span>Scroll to explore</span>
+          <div class="scroll-arrow"></div>
+        </div>
       </div>
     </div>
 
-    <!-- Annotation cards — appear at specific scroll progress -->
-    <div class="annotation" id="ann-1">
-      <div class="ann-tag">
-        <span class="ann-dot" style="background:var(--primary)"></span>01 · Intelligence
-      </div>
-      <h3>Artificial Intelligence</h3>
-      <p>Generative AI, machine learning, and intelligent systems — applied to creative and business contexts.</p>
+    <!-- Right: Spline 3D scene -->
+    <div id="hero-right">
+      <div id="spline-loader"><div class="spline-spinner"></div></div>
+      <script type="module">
+        import { Application } from 'https://unpkg.com/@splinetool/runtime@1.9.28/build/runtime.js';
+        const canvas = document.createElement('canvas');
+        canvas.style.cssText = 'width:100%;height:100%;display:block;';
+        document.getElementById('hero-right').appendChild(canvas);
+        const app = new Application(canvas);
+        app.load('https://prod.spline.design/kZDDjO5HuC9GJUM2/scene.splinecode')
+          .then(() => {
+            const loader = document.getElementById('spline-loader');
+            if (loader) { loader.classList.add('hidden'); setTimeout(() => loader.remove(), 700); }
+          })
+          .catch(() => {
+            document.getElementById('spline-loader').classList.add('hidden');
+          });
+      </script>
     </div>
-    <div class="annotation" id="ann-2">
-      <div class="ann-tag">
-        <span class="ann-dot" style="background:var(--secondary)"></span>02 · Immersion
-      </div>
-      <h3>Extended Reality</h3>
-      <p>Design immersive experiences across VR, AR, and MR with industry-grade tools at the Emerging Tech Lab.</p>
-    </div>
-    <div class="annotation" id="ann-3">
-      <div class="ann-tag">
-        <span class="ann-dot" style="background:var(--accent)"></span>03 · Automation
-      </div>
-      <h3>Robotics</h3>
-      <p>Program intelligent robots for social and creative applications.</p>
-    </div>
+
 
   </div>
 </section>
@@ -2732,6 +2707,21 @@ const loaderText  = document.getElementById('loader-text');
 
 // Hide loader immediately (no video to extract)
 if (loader) loader.classList.add('hidden');
+
+// ── HERO SPOTLIGHT (follows mouse) ───────────────────────────
+const heroSticky   = document.getElementById('hero-sticky');
+const heroSpotlight = document.getElementById('hero-spotlight');
+if (heroSticky && heroSpotlight) {
+  heroSticky.addEventListener('mousemove', (e) => {
+    const { left, top } = heroSticky.getBoundingClientRect();
+    heroSpotlight.style.left = (e.clientX - left) + 'px';
+    heroSpotlight.style.top  = (e.clientY - top)  + 'px';
+    heroSpotlight.style.opacity = '1';
+  });
+  heroSticky.addEventListener('mouseleave', () => {
+    heroSpotlight.style.opacity = '0';
+  });
+}
 
 const navbar = document.getElementById('navbar');
 
