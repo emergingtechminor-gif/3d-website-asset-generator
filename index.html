@@ -79,7 +79,7 @@
       border-radius: 999px;
       transition: background 0.3s, box-shadow 0.3s;
     }
-    #navbar.scrolled .nav-inner {
+    .nav-inner {
       background: rgba(246,248,252,0.88);
       backdrop-filter: blur(20px);
       -webkit-backdrop-filter: blur(20px);
@@ -127,33 +127,37 @@
     }
     .nav-3d:hover { background: var(--foreground); color: #fff; border-color: var(--foreground); transform: translateY(-1px); }
 
-    /* ── HERO SCROLL SECTION ────────────────────────────────── */
+    /* ── HERO SECTION ───────────────────────────────────────── */
     #hero-scroll {
       position: relative;
-      height: 500vh;
+      height: 100vh;
       z-index: 1;
     }
     #hero-sticky {
       position: sticky; top: 0;
       height: 100vh; overflow: hidden;
       display: flex; align-items: center; justify-content: center;
-      background: var(--foreground); /* dark backdrop while video loads */
+      background: var(--foreground);
     }
 
-    /* Video fills the container */
-    /* video is hidden — only used for frame extraction */
-    #main-video { display: none; }
-
-    #video-canvas {
+    /* Animated gradient background */
+    #hero-sticky::before {
+      content: '';
       position: absolute; inset: 0;
-      width: 100%; height: 100%;
-      object-fit: cover;
-      opacity: 0;
-      transition: opacity 0.8s ease;
-      transform: translateZ(0);
+      background: radial-gradient(ellipse 80% 60% at 20% 40%, rgba(63,142,249,0.25) 0%, transparent 60%),
+                  radial-gradient(ellipse 60% 50% at 80% 60%, rgba(161,255,178,0.15) 0%, transparent 55%),
+                  radial-gradient(ellipse 100% 80% at 50% 100%, rgba(22,32,74,0.6) 0%, transparent 70%),
+                  var(--foreground);
+      animation: heroGradientShift 12s ease-in-out infinite alternate;
     }
-    #video-canvas.ready { opacity: 1; }
-    #main-video.ready { opacity: 1; }
+    @keyframes heroGradientShift {
+      0%   { opacity: 1; filter: hue-rotate(0deg); }
+      50%  { opacity: 0.85; filter: hue-rotate(15deg); }
+      100% { opacity: 1; filter: hue-rotate(-10deg); }
+    }
+
+    #main-video { display: none; }
+    #video-canvas { display: none; }
 
 
     /* dark scrim so text reads over video */
@@ -193,8 +197,7 @@
       letter-spacing: -0.04em; color: #fff;
     }
     #hero-intro h1 .outline {
-      -webkit-text-stroke: 2px rgba(255,255,255,0.35);
-      color: transparent;
+      color: var(--secondary);
     }
     .hero-scroll-hint {
       margin-top: 52px;
@@ -1723,7 +1726,6 @@
 
     <div id="hero-intro">
       <div class="hero-badge">
-        <span style="width:6px;height:6px;border-radius:50%;background:var(--secondary);display:inline-block;"></span>
         International Minor · Inholland University of Applied Sciences
       </div>
       <h1>EMERGING<br /><span class="outline">TECH</span></h1>
@@ -1812,28 +1814,24 @@
 
     <!-- Panels -->
     <div class="act-panel active" id="act-panel-0" role="tabpanel" aria-labelledby="act-tab-0">
-      <div class="act-visual">🎙️</div>
       <div class="act-body">
         <h3>Interactive Lectures</h3>
         <p>Expert-led sessions with industry professionals, researchers, and practitioners — bringing real-world perspectives into every topic. Guest speakers from leading tech companies join regularly.</p>
       </div>
     </div>
     <div class="act-panel" id="act-panel-1" role="tabpanel" aria-labelledby="act-tab-1">
-      <div class="act-visual">🔬</div>
       <div class="act-body">
         <h3>Hands-on Labs</h3>
         <p>Get your hands on XR headsets, robots, 3D printers, and AI tools inside the Emerging Tech Lab — learning by building and experimenting with the latest hardware and software.</p>
       </div>
     </div>
     <div class="act-panel" id="act-panel-2" role="tabpanel" aria-labelledby="act-tab-2">
-      <div class="act-visual">👥</div>
       <div class="act-body">
         <h3>Group Projects</h3>
         <p>Multi-disciplinary team challenges with real industry briefs. Develop prototypes, strategies, and presentations for actual clients — from AI-driven storytelling to XR museum experiences.</p>
       </div>
     </div>
     <div class="act-panel" id="act-panel-3" role="tabpanel" aria-labelledby="act-tab-3">
-      <div class="act-visual">✈️</div>
       <div class="act-body">
         <h3>(Inter)national Field Trips</h3>
         <p>Visits to tech labs and innovation hubs in the region, plus international hackathons — including past collaborations in Kolding, Denmark and Hong Kong. Amsterdam, Kolding, Hong Kong.</p>
@@ -2007,7 +2005,7 @@
       <div class="mstat"><div class="mstat-num" data-mcount="30" data-suffix="EC">30EC</div><div class="mstat-label">credits, full-time</div></div>
       <div class="mstat"><div class="mstat-num" data-mcount="6" data-suffix=" mo">6 mo</div><div class="mstat-label">September to January</div></div>
       <div class="mstat"><div class="mstat-num" data-mcount="2">2</div><div class="mstat-label">years running</div></div>
-      <div class="mstat"><div class="mstat-num" data-mcount="150" data-suffix="+">150+</div><div class="mstat-label">graduates in the field</div></div>
+      <div class="mstat"><div class="mstat-num">8.5</div><div class="mstat-label">avg student rating</div></div>
     </div>
   </div>
 </section>
@@ -2602,8 +2600,8 @@
 <!-- APPLY BAND ───────────────────────────────────────────────── -->
 <section id="apply-band">
   <div class="apply-band-inner reveal">
-    <h2>The next group starts<br/>in September 2026</h2>
-    <p>Open to students from every study background who are in their third year or beyond. Full-time, taught in English, based in Amsterdam.</p>
+    <h2>The next group starts<br/>in September 2027</h2>
+    <p>Open to students from every study background who are in their third year or beyond. Full-time, taught in English, based in Amsterdam. Applications for 2027–28 open in February 2027.</p>
     <a href="#apply" class="apply-cta-btn" onclick="document.getElementById('apply-modal').style.display='flex'">Check if you can apply</a>
     <div class="apply-band-cards">
       <a class="apply-band-card" href="https://inholland.sharepoint.com/sites/KeuzeonderwijsCRB/SitePages/Track22/en/Emerging-Technologies.aspx" target="_blank">
@@ -2679,186 +2677,11 @@
 // ── ELEMENTS ──────────────────────────────────────────────────
 const loader      = document.getElementById('loader');
 const loaderText  = document.getElementById('loader-text');
-const loaderBarWrap = document.getElementById('loader-bar-wrap');
-const loaderBar   = document.getElementById('loader-bar');
-const video       = document.getElementById('main-video');
-const canvas      = document.getElementById('video-canvas');
-const ctx         = canvas.getContext('2d');
-const heroScroll  = document.getElementById('hero-scroll');
-const heroIntro   = document.getElementById('hero-intro');
 
-const annotations = [
-  { el: document.getElementById('ann-1'), start: 0.12, end: 0.35 },
-  { el: document.getElementById('ann-2'), start: 0.30, end: 0.55 },
-  { el: document.getElementById('ann-3'), start: 0.52, end: 0.75 },
-  { el: document.getElementById('ann-4'), start: 0.72, end: 0.96 },
-];
+// Hide loader immediately (no video to extract)
+if (loader) loader.classList.add('hidden');
 
-// ── FRAME STORE ───────────────────────────────────────────────
-let frames = [];          // array of ImageBitmap
-let framesReady = false;
-let scrollProgress = 0;
-
-// ── SIZE CANVAS TO FILL VIEWPORT ──────────────────────────────
-function sizeCanvas() {
-  canvas.width  = window.innerWidth;
-  canvas.height = window.innerHeight;
-  if (framesReady) drawFrame(scrollProgress); // redraw on resize
-}
-sizeCanvas();
-window.addEventListener('resize', sizeCanvas);
-
-// ── DRAW A SINGLE FRAME (instant — GPU texture swap) ──────────
-function drawFrame(progress) {
-  if (!framesReady || frames.length === 0) return;
-  const i = Math.min(Math.floor(progress * frames.length), frames.length - 1);
-
-  // Cover-fit: maintain aspect ratio and fill the canvas
-  const bmp = frames[i];
-  const scale = Math.max(canvas.width / bmp.width, canvas.height / bmp.height);
-  const w = bmp.width  * scale;
-  const h = bmp.height * scale;
-  const x = (canvas.width  - w) / 2;
-  const y = (canvas.height - h) / 2;
-
-  // Progressive blur in the last 25% of scroll
-  const BLUR_START = 0.75;
-  if (progress > BLUR_START) {
-    const t = (progress - BLUR_START) / (1 - BLUR_START); // 0→1
-    ctx.filter = `blur(${t * 22}px)`;
-  } else {
-    ctx.filter = 'none';
-  }
-
-  ctx.drawImage(bmp, x, y, w, h);
-  ctx.filter = 'none';
-}
-
-// ── FRAME EXTRACTION ──────────────────────────────────────────
-// Seeks the hidden <video> to every frame, captures to ImageBitmap.
-// After extraction, scrolling is a pure synchronous canvas draw.
-
-const CAPTURE_FPS = 24;   // frames per second to capture
-const MAX_FRAMES  = 800;  // Increased cap for longer videos
-
-// Offscreen capture canvas — normalized to 1080p max to save memory
-const cap    = document.createElement('canvas');
-const capCtx = cap.getContext('2d', { alpha: false });
-
-function seekTo(time) {
-  return new Promise((resolve, reject) => {
-    const timeout = setTimeout(() => {
-      video.removeEventListener('seeked', onSeeked);
-      reject(new Error('Seek timed out'));
-    }, 5000);
-    const onSeeked = () => { 
-      clearTimeout(timeout);
-      video.removeEventListener('seeked', onSeeked); 
-      resolve(); 
-    };
-    video.addEventListener('seeked', onSeeked);
-    video.currentTime = time;
-  });
-}
-
-async function extractFrames() {
-  try {
-    const duration   = video.duration;
-    if (!duration || isNaN(duration)) throw new Error("Invalid video duration");
-    
-    const totalCount = Math.min(Math.ceil(duration * CAPTURE_FPS), MAX_FRAMES);
-
-    // Normalize resolution to save memory (max 1080p height)
-    const scale = Math.min(1, 1080 / (video.videoHeight || 1080));
-    cap.width  = (video.videoWidth  || 1280) * scale;
-    cap.height = (video.videoHeight || 720) * scale;
-
-    // Show progress bar
-    loaderBarWrap.style.display = 'block';
-
-    for (let i = 0; i < totalCount; i++) {
-      const t = (i / (totalCount - 1)) * duration;
-      await seekTo(Math.min(t, duration - 0.01));
-
-      capCtx.drawImage(video, 0, 0, cap.width, cap.height);
-      const bmp = await createImageBitmap(cap);
-      frames.push(bmp);
-
-      // Update progress UI
-      const pct = Math.round((i + 1) / totalCount * 100);
-      loaderBar.style.width = pct + '%';
-      loaderText.textContent = `Preparing experience… ${pct}%`;
-    }
-
-    framesReady = true;
-    drawFrame(0);
-    canvas.classList.add('ready');
-    
-    // Smooth transition out
-    setTimeout(() => {
-      loader.classList.add('hidden');
-    }, 3000);
-  } catch (err) {
-    console.error("Extraction failed:", err);
-    // Fallback: hide loader anyway so site is usable
-    loader.classList.add('hidden');
-    canvas.classList.add('ready');
-  }
-}
-
-// ── KICK OFF EXTRACTION ONCE VIDEO IS READY ───────────────────
-function onMetadata() {
-  extractFrames().catch(err => {
-    // Extraction failed (e.g. CORS, codec) — fall back to direct video
-    console.warn('Frame extraction failed, falling back:', err);
-    loader.classList.add('hidden');
-  });
-}
-
-video.addEventListener('loadedmetadata', onMetadata);
-if (video.readyState >= 1) onMetadata();
-
-// Fallback: if video never loads (wrong path etc.), hide loader after 8s
-setTimeout(() => { if (!framesReady) loader.classList.add('hidden'); }, 8000);
-
-// ── SCROLL HANDLER ────────────────────────────────────────────
-function onScroll() {
-  const scrollable = heroScroll.offsetHeight - window.innerHeight;
-  scrollProgress = Math.min(1, Math.max(0, window.scrollY / scrollable));
-
-  drawFrame(scrollProgress);  // synchronous — no lag
-
-  // Fade out at start, fade back in at end over the blur
-  const END_START = 0.82;
-  let introOpacity;
-  if (scrollProgress < 0.2) {
-    introOpacity = 1 - (scrollProgress / 0.2);
-  } else if (scrollProgress > END_START) {
-    introOpacity = (scrollProgress - END_START) / (1 - END_START);
-  } else {
-    introOpacity = 0;
-  }
-  heroIntro.style.opacity = introOpacity;
-
-  // Hide the scroll hint when fading back in at the end
-  const scrollHint = heroIntro.querySelector('.hero-scroll-hint');
-  if (scrollHint) scrollHint.style.opacity = scrollProgress > END_START ? '0' : '';
-
-  for (const ann of annotations) {
-    ann.el.classList.toggle('visible',
-      scrollProgress >= ann.start && scrollProgress <= ann.end);
-  }
-}
-
-window.addEventListener('scroll', onScroll, { passive: true });
-
-// ── NAVBAR ────────────────────────────────────────────────────
 const navbar = document.getElementById('navbar');
-function updateNav() {
-  navbar.classList.toggle('scrolled', window.scrollY > 60);
-}
-window.addEventListener('scroll', updateNav, { passive: true });
-updateNav();
 
 // ── SCROLL REVEAL ─────────────────────────────────────────────
 const revealObs = new IntersectionObserver((entries) => {
