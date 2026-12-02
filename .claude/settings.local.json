@@ -1,15 +1,28 @@
 {
   "permissions": {
     "allow": [
-      "Bash(cp \"/c/Users/Shant.Bayramian/OneDrive - Hogeschool Inholland/Downloads/3D Website Asset Generator-20260315T124902Z-1-001/3D Website Asset Generator/SKILL.md\" ~/.claude/plugins/marketplaces/local/plugins/scroll-stop-prompter/skills/scroll-stop-prompter/SKILL.md)",
-      "Bash(cp \"/c/Users/Shant.Bayramian/OneDrive - Hogeschool Inholland/Downloads/3D Website Asset Generator-20260315T124902Z-1-001/3D Website Asset Generator/assets/prompt-page-template.html\" ~/.claude/plugins/marketplaces/local/plugins/scroll-stop-prompter/skills/scroll-stop-prompter/assets/prompt-page-template.html)",
-      "Bash(start \"\" \"/c/Users/Shant.Bayramian/OneDrive - Hogeschool Inholland/Downloads/3D Website Asset Generator-20260315T124902Z-1-001/prompts.html\")",
-      "Bash(ffmpeg -version)",
-      "Bash(ffprobe \"C:/Users/Shant.Bayramian/OneDrive - Hogeschool Inholland/Downloads/hf_20260315_161836_a89906d9-94fb-4571-99fb-3aafd571e5c0.mp4\")",
-      "WebFetch(domain:www.emergingtechminor.nl)",
-      "WebSearch",
-      "WebFetch(domain:www.inholland.nl)",
-      "WebFetch(domain:www.kiesopmaat.nl)"
+      "Bash(gh repo *)",
+      "Bash(pandoc \"C:\\\\Users\\\\Shant.Bayramian\\\\AppData\\\\Local\\\\Temp\\\\Expo_Projects_June19.docx\" -o - --track-changes=all)",
+      "WebFetch(domain:raw.githubusercontent.com)",
+      "Bash(curl -s \"https://raw.githubusercontent.com/emergingtechminor-gif/3d-website-asset-generator/main/index.html\")",
+      "Bash(grep -n \"showcase\\\\|project\\\\|cohort\\\\|conference\\\\|student project\\\\|Showcase\\\\|Conference\\\\|Project\" /tmp/index.html | head -60)",
+      "Bash(git clone *)",
+      "Bash(curl -s \"https://raw.githubusercontent.com/emergingtechminor-gif/3d-website-asset-generator/main/index.html\" -o \"C:\\\\Users\\\\Shant.Bayramian\\\\OneDrive - Hogeschool Inholland\\\\Desktop\\\\XR Projects\\\\Emerging Tech Minor\\\\Website\\\\index.html\")",
+      "WebFetch(domain:github.com)",
+      "PowerShell(Rename-Item \"C:\\\\Users\\\\Shant.Bayramian\\\\OneDrive - Hogeschool Inholland\\\\Desktop\\\\XR Projects\\\\Emerging Tech Minor\\\\Website\\\\Images\" \"images\")",
+      "Bash(curl -sL \"https://raw.githubusercontent.com/emergingtechminor-gif/3d-website-asset-generator/main/images/lab-hardware.png\" -o \"C:\\\\Users\\\\Shant.Bayramian\\\\OneDrive - Hogeschool Inholland\\\\Desktop\\\\XR Projects\\\\Emerging Tech Minor\\\\Website\\\\Images\\\\lab-hardware.png\")",
+      "Bash(git init *)",
+      "Bash(git remote *)",
+      "Bash(git fetch *)",
+      "Bash(git checkout *)",
+      "Bash(git reset *)",
+      "Bash(git add *)",
+      "Bash(git commit -m ' *)",
+      "Bash(git push *)",
+      "Bash(git commit *)",
+      "Bash(ls \"C:\\\\Users\\\\Shant.Bayramian\\\\Desktop\" | grep -i \"shant\\\\|bayramian\\\\|photo\\\\|headshot\\\\|portrait\" 2>/dev/null || ls \"C:\\\\Users\\\\Shant.Bayramian\\\\Desktop\")",
+      "PowerShell(\\(Get-Item \"C:\\\\Users\\\\Shant.Bayramian\\\\OneDrive - Hogeschool Inholland\\\\Desktop\\\\XR Projects\\\\Emerging Tech Minor\\\\Website\\\\Images\\\\shant-bayramian.jpg\"\\).Length / 1KB)",
+      "Bash(git commit -m 'Add NDSM expo video above project tabs *)"
     ]
   }
 }
