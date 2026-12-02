@@ -116,6 +116,16 @@
       transition: background 0.2s, transform 0.2s;
     }
     .nav-cta:hover { background: #2448c7; transform: translateY(-1px); }
+    .nav-3d {
+      font-size: 14px; font-weight: 600;
+      color: var(--foreground); background: transparent;
+      border: 1.5px solid var(--border);
+      padding: 7px 18px; border-radius: 999px;
+      text-decoration: none;
+      transition: background 0.2s, border-color 0.2s, color 0.2s, transform 0.2s;
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .nav-3d:hover { background: var(--foreground); color: #fff; border-color: var(--foreground); transform: translateY(-1px); }
 
     /* ── HERO SCROLL SECTION ────────────────────────────────── */
     #hero-scroll {
@@ -1686,6 +1696,7 @@
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg>
       </a>
     </div>
+    <a class="nav-3d" href="./3d/" target="_blank">3D Campus <span aria-hidden="true">↗</span></a>
     <a class="nav-cta" href="#" onclick="event.preventDefault();var m=document.getElementById('apply-modal');m.style.display='flex';">Apply Now</a>
   </div>
   </div>
