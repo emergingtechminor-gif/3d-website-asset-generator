@@ -136,70 +136,25 @@
     #hero-sticky {
       position: sticky; top: 0;
       height: 100vh; overflow: hidden;
-      display: flex;
-      background: #050810;
-    }
-
-    /* Spotlight effect (follows mouse) */
-    #hero-spotlight {
-      position: absolute; border-radius: 50%;
-      width: 500px; height: 500px;
-      background: radial-gradient(circle at center, rgba(255,255,255,0.08) 0%, transparent 70%);
-      filter: blur(30px);
-      pointer-events: none; z-index: 1;
-      transform: translate(-50%, -50%);
-      transition: opacity 0.3s;
-      opacity: 0;
-    }
-
-    /* Subtle grid */
-    #hero-sticky::before {
-      content: '';
-      position: absolute; inset: 0; pointer-events: none; z-index: 0;
-      background-image:
-        linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
-      background-size: 56px 56px;
-    }
-
-    /* Left pane — text */
-    #hero-left {
-      position: relative; z-index: 2;
-      flex: 0 0 50%; display: flex;
-      flex-direction: column; justify-content: center;
-      padding: 80px 56px 80px 64px;
-    }
-    @media (max-width: 768px) {
-      #hero-left { flex: 1; padding: 100px 32px 60px; }
-      #hero-right { display: none; }
-    }
-
-    /* Right pane — Spline */
-    #hero-right {
-      flex: 0 0 50%; position: relative; z-index: 2;
-      overflow: hidden;
-    }
-    #hero-right canvas,
-    #hero-right spline-viewer {
-      width: 100% !important;
-      height: 100% !important;
-      display: block;
-    }
-    /* Spline loader */
-    #spline-loader {
-      position: absolute; inset: 0;
       display: flex; align-items: center; justify-content: center;
-      background: transparent; pointer-events: none;
-      transition: opacity 0.6s;
+      background: radial-gradient(ellipse at center, #0d1529 0%, #060810 100%);
     }
-    #spline-loader.hidden { opacity: 0; }
-    .spline-spinner {
-      width: 36px; height: 36px; border-radius: 50%;
-      border: 2px solid rgba(255,255,255,0.1);
-      border-top-color: var(--secondary);
-      animation: spin 0.9s linear infinite;
+    #topo-canvas {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%;
+      pointer-events: none;
     }
-
+    .hero-scrim {
+      position: absolute; inset: 0; pointer-events: none;
+      background: radial-gradient(ellipse 70% 60% at 50% 50%,
+        rgba(6,8,16,0.0) 0%, rgba(6,8,16,0.55) 100%);
+    }
+    #hero-intro {
+      position: relative; z-index: 2;
+      display: flex; flex-direction: column;
+      align-items: center; text-align: center;
+      padding: 24px;
+    }
     #main-video { display: none; }
     #video-canvas { display: none; }
 
@@ -211,25 +166,21 @@
       background: rgba(161,255,178,0.1);
       border: 1px solid rgba(161,255,178,0.25);
       padding: 6px 16px; border-radius: 999px;
-      margin-bottom: 28px; width: fit-content;
-    }
-    #hero-intro {
-      display: flex; flex-direction: column;
-      align-items: flex-start; text-align: left;
+      margin-bottom: 28px;
     }
     #hero-intro h1 {
-      font-size: clamp(44px, 7vw, 88px);
+      font-size: clamp(52px, 11vw, 120px);
       font-weight: 900; line-height: 0.88;
       letter-spacing: -0.04em; color: #fff;
-      margin-bottom: 24px;
+      margin-bottom: 20px;
     }
     #hero-intro h1 .outline {
       color: var(--secondary);
     }
     #hero-intro .hero-desc {
-      font-size: 16px; line-height: 1.65;
-      color: rgba(255,255,255,0.55);
-      max-width: 38ch; margin-bottom: 36px;
+      font-size: 17px; line-height: 1.65;
+      color: rgba(255,255,255,0.5);
+      max-width: 44ch; margin-bottom: 36px;
     }
     .hero-scroll-hint {
       margin-top: 52px;
@@ -1738,7 +1689,7 @@
 </nav>
 
 <!-- ─────────────────────────────────────────────────────────── -->
-<!-- HERO — SPLINE 3D SPLIT LAYOUT                               -->
+<!-- HERO — TOPOGRAPHY BACKGROUND                                 -->
 <!-- ─────────────────────────────────────────────────────────── -->
 <section id="hero-scroll">
   <div id="hero-sticky">
@@ -1746,50 +1697,28 @@
     <video id="main-video" src="" style="display:none"></video>
     <canvas id="video-canvas" style="display:none"></canvas>
 
-    <!-- Spotlight follows cursor -->
-    <div id="hero-spotlight"></div>
+    <!-- Topography canvas (WebGL / Canvas 2D fallback) -->
+    <canvas id="topo-canvas" aria-hidden="true"></canvas>
 
-    <!-- Left: text -->
-    <div id="hero-left">
-      <div id="hero-intro">
-        <div class="hero-badge">
-          International Minor · Inholland University of Applied Sciences
-        </div>
-        <h1>EMERGING<br /><span class="outline">TECH</span></h1>
-        <p class="hero-desc">A 6-month full-time minor in AI, Extended Reality, and Robotics — no coding required. Build the future, based in Amsterdam.</p>
-        <div class="hero-chips">
-          <span class="hero-chip">30 Credits</span>
-          <span class="hero-chip">6 Months · Sept–Jan</span>
-          <span class="hero-chip">English Taught</span>
-          <span class="hero-chip">Amsterdam</span>
-        </div>
-        <div class="hero-scroll-hint" style="margin-top:40px;align-self:flex-start;">
-          <span>Scroll to explore</span>
-          <div class="scroll-arrow"></div>
-        </div>
+    <div class="hero-scrim"></div>
+
+    <div id="hero-intro">
+      <div class="hero-badge">
+        International Minor · Inholland University of Applied Sciences
+      </div>
+      <h1>EMERGING<br /><span class="outline">TECH</span></h1>
+      <p class="hero-desc">A 6-month full-time minor in AI, Extended Reality, and Robotics — no coding required. Build the future, based in Amsterdam.</p>
+      <div class="hero-chips">
+        <span class="hero-chip">30 Credits</span>
+        <span class="hero-chip">6 Months · Sept–Jan</span>
+        <span class="hero-chip">English Taught</span>
+        <span class="hero-chip">Amsterdam</span>
+      </div>
+      <div class="hero-scroll-hint">
+        <span>Scroll to explore</span>
+        <div class="scroll-arrow"></div>
       </div>
     </div>
-
-    <!-- Right: Spline 3D scene -->
-    <div id="hero-right">
-      <div id="spline-loader"><div class="spline-spinner"></div></div>
-      <script type="module">
-        import { Application } from 'https://unpkg.com/@splinetool/runtime@1.9.28/build/runtime.js';
-        const canvas = document.createElement('canvas');
-        canvas.style.cssText = 'width:100%;height:100%;display:block;';
-        document.getElementById('hero-right').appendChild(canvas);
-        const app = new Application(canvas);
-        app.load('https://prod.spline.design/kZDDjO5HuC9GJUM2/scene.splinecode')
-          .then(() => {
-            const loader = document.getElementById('spline-loader');
-            if (loader) { loader.classList.add('hidden'); setTimeout(() => loader.remove(), 700); }
-          })
-          .catch(() => {
-            document.getElementById('spline-loader').classList.add('hidden');
-          });
-      </script>
-    </div>
-
 
   </div>
 </section>
@@ -2708,20 +2637,239 @@ const loaderText  = document.getElementById('loader-text');
 // Hide loader immediately (no video to extract)
 if (loader) loader.classList.add('hidden');
 
-// ── HERO SPOTLIGHT (follows mouse) ───────────────────────────
-const heroSticky   = document.getElementById('hero-sticky');
-const heroSpotlight = document.getElementById('hero-spotlight');
-if (heroSticky && heroSpotlight) {
-  heroSticky.addEventListener('mousemove', (e) => {
-    const { left, top } = heroSticky.getBoundingClientRect();
-    heroSpotlight.style.left = (e.clientX - left) + 'px';
-    heroSpotlight.style.top  = (e.clientY - top)  + 'px';
-    heroSpotlight.style.opacity = '1';
+// ── TOPOGRAPHY BACKGROUND ─────────────────────────────────────
+(function () {
+  // ── Constants ────────────────────────────────────────────────
+  const CELL = 10, RELAX = 2, MIN_FRAME = 10;
+  const FEATURE = 280, RANGE = 0.95, HILL_RADIUS = 90, RIPPLE_WIDTH = 60;
+
+  // ── Permutation table (seeded shuffle) ───────────────────────
+  const PERM = (() => {
+    const t = Array.from({ length: 256 }, (_, i) => i);
+    let seed = 1013;
+    for (let i = 255; i > 0; i--) {
+      seed = (seed * 16807) % 2147483647;
+      const j = seed % (i + 1);
+      [t[i], t[j]] = [t[j], t[i]];
+    }
+    return new Uint8Array([...t, ...t]);
+  })();
+
+  // ── Perlin noise ──────────────────────────────────────────────
+  function fade(t) { return t * t * t * (t * (t * 6 - 15) + 10); }
+  function lerp(a, b, t) { return a + (b - a) * t; }
+  function grad(h, x, y, z) {
+    h &= 15;
+    const u = h < 8 ? x : y;
+    const v = h < 4 ? y : (h === 12 || h === 14 ? x : z);
+    return ((h & 1) ? -u : u) + ((h & 2) ? -v : v);
+  }
+  function noise(x, y, z) {
+    const X = Math.floor(x) & 255, Y = Math.floor(y) & 255, Z = Math.floor(z) & 255;
+    x -= Math.floor(x); y -= Math.floor(y); z -= Math.floor(z);
+    const u = fade(x), v = fade(y), w = fade(z);
+    const A = PERM[X] + Y, AA = PERM[A] + Z, AB = PERM[A + 1] + Z;
+    const B = PERM[X + 1] + Y, BA = PERM[B] + Z, BB = PERM[B + 1] + Z;
+    return lerp(
+      lerp(lerp(grad(PERM[AA], x, y, z), grad(PERM[BA], x-1, y, z), u),
+           lerp(grad(PERM[AB], x, y-1, z), grad(PERM[BB], x-1, y-1, z), u), v),
+      lerp(lerp(grad(PERM[AA+1], x, y, z-1), grad(PERM[BA+1], x-1, y, z-1), u),
+           lerp(grad(PERM[AB+1], x, y-1, z-1), grad(PERM[BB+1], x-1, y-1, z-1), u), v), w);
+  }
+
+  // ── WebGL shaders ─────────────────────────────────────────────
+  const VERT = `attribute vec2 position;void main(){gl_Position=vec4(position,0.0,1.0);}`;
+  const FRAG = `
+#extension GL_OES_standard_derivatives : enable
+precision highp float;
+uniform sampler2D perm;uniform vec2 size;uniform float dpr,feature,z,step,range,amount,lift,hillRadius,reach,rippleWidth;
+uniform vec2 hill;uniform vec4 ripples[4];uniform vec3 color;
+float p(float i){return floor(texture2D(perm,vec2((mod(i,256.0)+0.5)/256.0,0.5)).r*255.0+0.5);}
+float fade(float t){return t*t*t*(t*(t*6.0-15.0)+10.0);}
+float grad(float h,float x,float y,float z){float hh=mod(h,16.0);float u=hh<8.0?x:y;float v=hh<4.0?y:(hh==12.0||hh==14.0?x:z);return(mod(hh,2.0)==0.0?u:-u)+(mod(floor(hh/2.0),2.0)==0.0?v:-v);}
+float noise(vec3 pp){vec3 c=mod(floor(pp),256.0);vec3 f=pp-floor(pp);float u=fade(f.x),v=fade(f.y),w=fade(f.z);float A=p(c.x)+c.y,AA=p(A)+c.z,AB=p(A+1.0)+c.z,B=p(c.x+1.0)+c.y,BA=p(B)+c.z,BB=p(B+1.0)+c.z;return mix(mix(mix(grad(p(AA),f.x,f.y,f.z),grad(p(BA),f.x-1.0,f.y,f.z),u),mix(grad(p(AB),f.x,f.y-1.0,f.z),grad(p(BB),f.x-1.0,f.y-1.0,f.z),u),v),mix(mix(grad(p(AA+1.0),f.x,f.y,f.z-1.0),grad(p(BA+1.0),f.x-1.0,f.y,f.z-1.0),u),mix(grad(p(AB+1.0),f.x,f.y-1.0,f.z-1.0),grad(p(BB+1.0),f.x-1.0,f.y-1.0,f.z-1.0),u),v),w);}
+void main(){
+  vec2 pt=vec2(gl_FragCoord.x,size.y-gl_FragCoord.y)/dpr;
+  vec2 n=pt/feature;
+  float val=noise(vec3(n,z))*1.1+noise(vec3(n*2.1,z*1.7))*0.45;
+  if(lift>0.0)val+=lift*exp(-length(pt-hill)/hillRadius);
+  for(int i=0;i<4;i++){vec4 r=ripples[i];if(r.w>0.5){float d=length(pt-r.xy)-r.z*reach;val+=0.9*(1.0-r.z)*cos(d/rippleWidth*1.8)*exp(-(d*d)/(2.0*rippleWidth*rippleWidth));}}
+  val*=amount;
+  float level=(val+range)/step;
+  float nearest=floor(level+0.5);
+  float slope=length(vec2(dFdx(level),dFdy(level)));
+  float px=abs(level-nearest)/max(slope,1e-6);
+  bool major=mod(nearest,5.0)==0.0;
+  float w=(major?1.5:1.0)*dpr;
+  float alpha=slope>1e-6?clamp(w*0.5+0.5-px,0.0,1.0)*(major?0.85:0.4):0.0;
+  gl_FragColor=vec4(color*alpha,alpha);
+}`;
+
+  function mkShader(gl, type, src) {
+    const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s;
+  }
+
+  function createGlRenderer(gl) {
+    if (!gl.getExtension('OES_standard_derivatives')) return null;
+    const prog = gl.createProgram();
+    gl.attachShader(prog, mkShader(gl, gl.VERTEX_SHADER, VERT));
+    gl.attachShader(prog, mkShader(gl, gl.FRAGMENT_SHADER, FRAG));
+    gl.linkProgram(prog);
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return null;
+    gl.useProgram(prog);
+    const buf = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,3,-1,-1,3]), gl.STATIC_DRAW);
+    const pos = gl.getAttribLocation(prog, 'position');
+    gl.enableVertexAttribArray(pos); gl.vertexAttribPointer(pos, 2, gl.FLOAT, false, 0, 0);
+    const tex = gl.createTexture();
+    gl.bindTexture(gl.TEXTURE_2D, tex);
+    gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.LUMINANCE, 256, 1, 0, gl.LUMINANCE, gl.UNSIGNED_BYTE, PERM.subarray(0, 256));
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    const u = n => gl.getUniformLocation(prog, n);
+    const U = { perm:u('perm'),size:u('size'),dpr:u('dpr'),feature:u('feature'),z:u('z'),step:u('step'),range:u('range'),amount:u('amount'),lift:u('lift'),hillRadius:u('hillRadius'),hill:u('hill'),ripples:u('ripples'),reach:u('reach'),rippleWidth:u('rippleWidth'),color:u('color') };
+    gl.uniform1i(U.perm, 0); gl.uniform1f(U.range, RANGE); gl.uniform1f(U.hillRadius, HILL_RADIUS); gl.uniform1f(U.rippleWidth, RIPPLE_WIDTH);
+    return (f) => {
+      const w = Math.max(1, Math.round(f.width * f.dpr)), h = Math.max(1, Math.round(f.height * f.dpr));
+      gl.viewport(0, 0, w, h);
+      gl.uniform2f(U.size, w, h); gl.uniform1f(U.dpr, f.dpr); gl.uniform1f(U.feature, f.feature);
+      gl.uniform1f(U.z, f.z); gl.uniform1f(U.step, f.step); gl.uniform1f(U.amount, f.amount);
+      gl.uniform1f(U.lift, f.lift); gl.uniform2f(U.hill, f.hill[0], f.hill[1]);
+      gl.uniform4fv(U.ripples, f.ripples); gl.uniform1f(U.reach, f.reach);
+      gl.uniform3f(U.color, f.color[0], f.color[1], f.color[2]);
+      gl.clearColor(0,0,0,0); gl.clear(gl.COLOR_BUFFER_BIT); gl.drawArrays(gl.TRIANGLES, 0, 3);
+    };
+  }
+
+  // ── Simple spring ─────────────────────────────────────────────
+  function mkSpring(stiffness, damping, init) {
+    let val = init || 0, vel = 0, target = init || 0;
+    return {
+      get() { return val; },
+      set(v) { target = v; },
+      jump(v) { val = target = v; vel = 0; },
+      tick(dt) {
+        const f = -stiffness * (val - target) - damping * vel;
+        vel += f * dt; val += vel * dt;
+      }
+    };
+  }
+
+  // ── Init ──────────────────────────────────────────────────────
+  const container = document.getElementById('hero-sticky');
+  const canvas = document.getElementById('topo-canvas');
+  if (!container || !canvas) return;
+
+  const gl = canvas.getContext('webgl', { premultipliedAlpha: true, antialias: false });
+  const render = gl ? createGlRenderer(gl) : null;
+
+  // Springs
+  const pointerX = mkSpring(0, 0, 0); // raw, jumps
+  const pointerY = mkSpring(0, 0, 0);
+  const hillX = mkSpring(120, 20, 0);
+  const hillY = mkSpring(120, 20, 0);
+  const hillRaised = mkSpring(80, 18, 0);
+  const riseAmount = { val: 0 }; // fade in on load
+
+  // Ripples: { x, y, progress (0→1) }
+  const ripples = [];
+
+  let width = 0, height = 0, dpr = 1;
+  let timeMs = 0, lastTs = null;
+  let raf = null;
+
+  const LINE_COLOR = [0.25, 0.55, 0.98]; // blue accent
+
+  function resize() {
+    const rect = container.getBoundingClientRect();
+    width = rect.width; height = rect.height;
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.max(1, Math.round(width * dpr));
+    canvas.height = Math.max(1, Math.round(height * dpr));
+    canvas.style.width = width + 'px';
+    canvas.style.height = height + 'px';
+    if (hillRaised.get() === 0) {
+      hillX.jump(width / 2); hillY.jump(height / 2);
+    }
+  }
+
+  function draw() {
+    if (!render || width === 0) return;
+    const rArr = new Float32Array(16);
+    ripples.slice(-4).forEach((r, i) => {
+      rArr[i*4] = r.x; rArr[i*4+1] = r.y; rArr[i*4+2] = r.p; rArr[i*4+3] = 1;
+    });
+    render({
+      width, height, dpr,
+      feature: FEATURE,
+      z: timeMs * 0.00005,
+      step: (2 * RANGE) / 16,
+      amount: riseAmount.val,
+      lift: hillRaised.get() * 1.5,
+      hill: [hillX.get(), hillY.get()],
+      ripples: rArr,
+      reach: Math.hypot(width, height) * 0.8,
+      color: LINE_COLOR,
+    });
+  }
+
+  // Fade-in on load
+  const RISE_DURATION = 1800;
+  const riseStart = performance.now();
+  function updateRise(now) {
+    const t = Math.min(1, (now - riseStart) / RISE_DURATION);
+    riseAmount.val = t * t * (3 - 2 * t); // smoothstep
+  }
+
+  function tick(ts) {
+    raf = requestAnimationFrame(tick);
+    const dt = lastTs !== null ? Math.min((ts - lastTs) / 1000, 0.05) : 0;
+    lastTs = ts;
+    timeMs += dt * 1000;
+    updateRise(ts);
+    // Advance springs
+    hillX.set(pointerX.get()); hillY.set(pointerY.get());
+    hillX.tick(dt); hillY.tick(dt); hillRaised.tick(dt);
+    // Advance ripples
+    for (const r of ripples) {
+      r.p = Math.min(1, r.p + dt / 2.6);
+    }
+    // Prune finished ripples
+    while (ripples.length > 0 && ripples[0].p >= 1) ripples.shift();
+    draw();
+  }
+
+  resize();
+  new ResizeObserver(() => { resize(); draw(); }).observe(container);
+  raf = requestAnimationFrame(tick);
+
+  // Mouse / touch interaction
+  container.addEventListener('mousemove', e => {
+    const r = container.getBoundingClientRect();
+    pointerX.jump(e.clientX - r.left);
+    pointerY.jump(e.clientY - r.top);
+    hillRaised.set(1);
   });
-  heroSticky.addEventListener('mouseleave', () => {
-    heroSpotlight.style.opacity = '0';
+  container.addEventListener('mouseleave', () => hillRaised.set(0));
+  container.addEventListener('click', e => {
+    const r = container.getBoundingClientRect();
+    ripples.push({ x: e.clientX - r.left, y: e.clientY - r.top, p: 0 });
+    if (ripples.length > 4) ripples.shift();
   });
-}
+  container.addEventListener('touchstart', e => {
+    const r = container.getBoundingClientRect();
+    const t = e.touches[0];
+    pointerX.jump(t.clientX - r.left); pointerY.jump(t.clientY - r.top);
+    hillRaised.set(1);
+    ripples.push({ x: t.clientX - r.left, y: t.clientY - r.top, p: 0 });
+    if (ripples.length > 4) ripples.shift();
+  }, { passive: true });
+  container.addEventListener('touchend', () => hillRaised.set(0), { passive: true });
+})();
 
 const navbar = document.getElementById('navbar');
 
