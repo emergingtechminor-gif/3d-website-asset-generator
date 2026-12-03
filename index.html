@@ -131,11 +131,13 @@
     #hero-scroll {
       position: relative;
       height: 100vh;
+      height: 100dvh; /* dynamic viewport: accounts for mobile browser chrome */
       z-index: 1;
     }
     #hero-sticky {
       position: sticky; top: 0;
-      height: 100vh; overflow: hidden;
+      height: 100vh; height: 100dvh;
+      overflow: hidden;
       display: flex; align-items: center; justify-content: center;
       background: radial-gradient(ellipse at center, #0d1529 0%, #060810 100%);
     }
@@ -147,13 +149,15 @@
     .hero-scrim {
       position: absolute; inset: 0; pointer-events: none;
       background: radial-gradient(ellipse 70% 60% at 50% 50%,
-        rgba(6,8,16,0.0) 0%, rgba(6,8,16,0.55) 100%);
+        rgba(6,8,16,0.0) 0%, rgba(6,8,16,0.6) 100%);
     }
     #hero-intro {
       position: relative; z-index: 2;
       display: flex; flex-direction: column;
       align-items: center; text-align: center;
-      padding: 24px;
+      padding: 80px 24px 40px; /* top pad clears navbar */
+      width: 100%; max-width: 860px;
+      box-sizing: border-box;
     }
     #main-video { display: none; }
     #video-canvas { display: none; }
@@ -165,11 +169,13 @@
       color: var(--secondary);
       background: rgba(161,255,178,0.1);
       border: 1px solid rgba(161,255,178,0.25);
-      padding: 6px 16px; border-radius: 999px;
-      margin-bottom: 28px;
+      padding: 6px 14px; border-radius: 999px;
+      margin-bottom: 24px;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      max-width: 100%;
     }
     #hero-intro h1 {
-      font-size: clamp(52px, 11vw, 120px);
+      font-size: clamp(44px, 12vw, 120px);
       font-weight: 900; line-height: 0.88;
       letter-spacing: -0.04em; color: #fff;
       margin-bottom: 20px;
@@ -178,9 +184,28 @@
       color: var(--secondary);
     }
     #hero-intro .hero-desc {
-      font-size: 17px; line-height: 1.65;
+      font-size: clamp(14px, 2vw, 17px);
+      line-height: 1.65;
       color: rgba(255,255,255,0.5);
-      max-width: 44ch; margin-bottom: 36px;
+      max-width: 44ch; margin-bottom: 28px;
+    }
+    /* Mobile hero tweaks */
+    @media (max-width: 480px) {
+      #hero-intro {
+        padding: 72px 20px 32px;
+      }
+      .hero-badge {
+        font-size: 9px; letter-spacing: 0.12em;
+        padding: 5px 12px;
+      }
+      #hero-intro h1 {
+        font-size: clamp(40px, 15vw, 72px);
+        margin-bottom: 16px;
+      }
+      #hero-intro .hero-desc {
+        font-size: 14px; margin-bottom: 20px;
+      }
+      .hero-scroll-hint { margin-top: 24px; }
     }
     .hero-scroll-hint {
       margin-top: 52px;
@@ -2787,7 +2812,9 @@ void main(){
   function resize() {
     const rect = container.getBoundingClientRect();
     width = rect.width; height = rect.height;
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    // Cap DPR at 1.5 on mobile to keep GPU load low
+    const isMobile = window.innerWidth <= 768;
+    dpr = Math.min(window.devicePixelRatio || 1, isMobile ? 1.5 : 2);
     canvas.width = Math.max(1, Math.round(width * dpr));
     canvas.height = Math.max(1, Math.round(height * dpr));
     canvas.style.width = width + 'px';
@@ -2845,6 +2872,16 @@ void main(){
 
   resize();
   new ResizeObserver(() => { resize(); draw(); }).observe(container);
+
+  // Also handle mobile viewport resize (browser chrome show/hide)
+  window.addEventListener('resize', () => { resize(); draw(); }, { passive: true });
+
+  // Pause when tab hidden (saves battery on mobile)
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) { cancelAnimationFrame(raf); raf = null; lastTs = null; }
+    else { raf = requestAnimationFrame(tick); }
+  });
+
   raf = requestAnimationFrame(tick);
 
   // Mouse / touch interaction
